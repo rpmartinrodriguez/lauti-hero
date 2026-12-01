@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {restPhase,needsGuidance,heroArt} from '../public/hero.js';
+test('rest ends at one minute',()=>{assert.equal(restPhase(0).done,false);assert.notEqual(restPhase(0).text,restPhase(4000).text);assert.equal(restPhase(59999).done,false);assert.equal(restPhase(60000).done,true);});
+test('automatic hint only after two tries',()=>{assert.equal(needsGuidance(0),false);assert.equal(needsGuidance(1),false);assert.equal(needsGuidance(2),true);});
+test('both heroes have animated chest and distinct art',()=>{const s=heroArt('spider','breathe'),p=heroArt('power','breathe');assert.notEqual(s,p);assert.ok(s.includes('hero-chest'));assert.ok(p.includes('mood-breathe'));});

@@ -24,3 +24,9 @@ Probar en Android/iOS: selección de héroe, audio tras tocar, evaluación, misi
 
 ## V1.2 — experiencia infantil
 Inicio con Jugar, Elegir juego y Elegir héroe. Misiones iniciales con dos opciones; evaluación con tres; pausas cada tres ejercicios; consignas cortas, controles grandes, apoyo visual ante fallo de audio y trazos conservados al pausar. La voz prioriza es-AR y otras variantes latinoamericanas; selección y velocidad locales por dispositivo, no requieren cambiar reglas de Firestore. Probar la voz del sistema en el dispositivo real, algunas voces no están disponibles offline. El panel adulto conserva la evaluación inicial y la configuración.
+
+## V1.3
+Full-body original comic heroes in missions and feedback. One-minute animated break, gentle motion, respects reduced motion, no forced breathing or automatic return. No manual answer-revealing help button; guidance only after two errors or audio unavailability. Existing data and rules remain compatible.
+
+## Optional AI voice pack
+`npm run voice:generate` previews the count only. With your own API key in the terminal environment, explicitly run `npm run voice:generate -- --generate`. It creates generic MP3 files and a manifest; commit only these generated files after reviewing pronunciation. No child data, custom words, microphone, or runtime API requests. No charge on each replay. The app uses the system voice when a clip is missing. The script's legacy Speech API model is deprecated and scheduled to shut down January 6, 2027; migrate generation to the recommended realtime replacement before that date. Existing audio files remain usable. Do not set a key in GitHub or send it in chat. Generation has not been run or validated against a real account. AI-generated voice disclosure is in adult panel.
