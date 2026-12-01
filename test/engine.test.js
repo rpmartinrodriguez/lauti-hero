@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {catalog,choose,status,outcome,evaluation} from '../public/engine.js';
+test('unique identifiers and valid answer choices',()=>{const p=catalog();assert.equal(new Set(p.map(x=>x.id)).size,p.length);for(const q of p)if(!q.trace&&!q.build){assert.ok(q.options.includes(q.answer),q.id);assert.equal(new Set(q.options).size,q.options.length);}});
+test('evaluation has distinct skills and no mandatory speech',()=>{const e=evaluation(catalog());assert.equal(e.length,10);assert.ok(e.some(q=>q.trace));assert.ok(e.some(q=>q.area==='numbers'));});
+test('hints and retries not independent',()=>{assert.equal(outcome({hint:1}),'assisted');assert.equal(outcome({errors:1}),'assisted');assert.equal(outcome({trace:true}),'practice');assert.equal(outcome({}),'independent');});
+test('mastery needs multiple dates',()=>{const a=[1,2,3].map(()=>({id:'a',outcome:'independent',day:'2026-01-01'}));assert.equal(status(a,'a').stable,false);a[2].day='2026-01-02';assert.equal(status(a,'a').stable,true);});
+test('selector avoids seen items',()=>{const p=catalog().filter(x=>x.area==='letters');assert.notEqual(choose(p,[],[p[0].id],()=>0).id,p[0].id);});

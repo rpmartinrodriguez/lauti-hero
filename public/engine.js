@@ -1,0 +1,21 @@
+export const AREAS={words:'Palabras',letters:'Letras',syllables:'Sílabas',numbers:'Números',trace:'Escritura',meaning:'Comprensión'};
+const WORDS=[['MAMÁ','👩','MA MÁ'],['PAPÁ','👨','PA PÁ'],['SOL','☀️','SOL'],['AGUA','💧','A GUA'],['PELOTA','⚽','PE LO TA'],['CASA','🏠','CA SA'],['GATO','🐱','GA TO'],['PERRO','🐶','PE RRO'],['MESA','🪑','ME SA'],['MANZANA','🍎','MAN ZA NA'],['LUNA','🌙','LU NA'],['AUTO','🚗','AU TO'],['PATO','🦆','PA TO'],['PAN','🍞','PAN']];
+export function shuffle(items,rng=Math.random){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const item=(id,area,prompt,answer,options,extra={})=>({id,area,prompt,answer,options,...extra});
+const opts=(correct,others,n=3)=>[correct,...shuffle([...new Set(others.filter(x=>x!==correct))]).slice(0,n-1)];
+export function catalog(custom=[]){const w=[...WORDS,...custom.map(x=>[x.word,x.icon,x.parts||''])];const letters='A E I O U M P L S T N C R D B F G'.split(' ');const syllables='MA ME MI MO MU PA PE PI PO PU LA LE LI LO LU SA SE SI SO SU'.split(' ');return [
+...w.flatMap(([word,icon,parts],i)=>[item('word-'+word+'-match','words','Buscá la palabra: '+word,word,opts(word,w.map(x=>x[0])),{visual:icon,model:word,level:1}),item('word-'+word+'-read','words','¿Qué dibujo corresponde a esta palabra?',icon,opts(icon,w.map(x=>x[1])),{model:word,level:2,read:true})]),
+...letters.map(l=>item('letter-'+l,'letters','Tocá la letra '+l,l,opts(l,letters),{model:l,level:1})),
+...syllables.map(s=>item('syllable-'+s,'syllables','Escuchá y buscá la sílaba '+s,s,opts(s,syllables.filter(x=>x[0]===s[0]||x[1]===s[1])),{model:s,level:1,syllable:s})),
+...w.filter(x=>x[2].includes(' ')).map(([word,icon,parts])=>item('build-'+word,'syllables','Uní las partes de la palabra '+word,word,parts.split(' '),{visual:icon,model:word,build:true,level:2})),
+...Array.from({length:20},(_,i)=>{const n=i+1;return item('quantity-'+n,'numbers','¿Cuántos escudos hay?',String(n),opts(String(n),[String(Math.max(1,n-1)),String(n+1),String(n+2),String(Math.max(1,n-2))].filter(x=>+x<=20)),{count:n,level:n<=5?1:n<=10?2:3});}),
+...Array.from({length:18},(_,i)=>{const n=i+1;return item('number-'+n,'numbers','¿Qué número sigue después del '+n+'?',String(n+1),opts(String(n+1),[String(n),String(n+2),String(Math.max(1,n-1))]),{model:String(n),level:2});}),
+...['A','E','I','O','U','M','P','L','S','T','N'].map(l=>item('trace-'+l,'trace','Dibujá la letra '+l,l,[],{model:l,trace:true,level:1})),
+...w.map(([word,icon])=>item('meaning-'+word,'meaning','Tocá el dibujo que corresponde a la palabra.',icon,opts(icon,w.map(x=>x[1])),{model:word,read:true,level:1})),
+item('meaning-sentence-1','meaning','Elegí el dibujo de la frase.','🐶 💧',['🐶 💧','🐱 🍎','🚗 🌙'],{model:'EL PERRO TOMA AGUA',read:true,level:2}),
+item('meaning-sentence-2','meaning','Elegí el dibujo de la frase.','🐱 🏠',['🐱 🏠','🐶 ⚽','🚗 ☀️'],{model:'EL GATO ESTÁ EN CASA',read:true,level:2})
+];}
+export function status(attempts,id){const rows=attempts.filter(a=>a.id===id&&!a.practice);const recent=rows.slice(-5);const clean=recent.filter(a=>a.outcome==='independent');const days=new Set(clean.map(a=>String(a.day)));return {tries:rows.length,independent:clean.length,stable:clean.length>=3&&days.size>=2&&recent.slice(-2).every(a=>a.outcome==='independent'),last:rows.at(-1)};}
+export function choose(pool,attempts,used=[],rng=Math.random){const fresh=pool.filter(x=>!used.includes(x.id));const list=fresh.length?fresh:pool;if(!list.length)return null;const ranked=list.map(q=>{const s=status(attempts,q.id);const area=attempts.filter(a=>a.area===q.area&&!a.practice);const independent=area.filter(a=>a.outcome==='independent').length;const cap=independent>=12?3:independent>=4?2:1;return {q,score:(q.level>cap?30:0)+(s.stable?12:0)+(s.last?.outcome==='assisted'?-3:0)+(s.last?.outcome==='retry'?-4:0)+(s.tries?1:0)+rng()};});return ranked.sort((a,b)=>a.score-b.score)[0].q;}
+export function outcome({hint=0,errors=0,trace=false}={}){return trace?'practice':hint||errors?'assisted':'independent';}
+export function evaluation(pool){const ids=['letter-A','letter-M','letter-P','syllable-MA','syllable-PA','word-SOL-read','quantity-4','quantity-12','meaning-AGUA','trace-A'];return ids.map(id=>pool.find(q=>q.id===id)).filter(Boolean);}
