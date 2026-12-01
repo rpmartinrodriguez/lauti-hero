@@ -1,11 +1,17 @@
 {
   "name": "lauti-hero",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test",
-    "dev": "node scripts/dev.mjs"
+    "dev": "node scripts/build.mjs && node scripts/dev.mjs"
+  },
+  "dependencies": {
+    "firebase": "12.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
   }
 }

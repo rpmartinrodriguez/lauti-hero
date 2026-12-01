@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function owner(uid) {
+   return request.auth != null && request.auth.uid == uid
+    && request.auth.token.firebase.sign_in_provider == 'password';
+  }
+  function validEvent(id) {
+   return request.resource.data.eventId == id
+    && request.resource.data.at is int
+    && request.resource.data.day is string
+    && request.resource.data.area is string;
+  }
+  match /users/{uid}/attempts/{id} {
+   allow read: if owner(uid);
+   allow create: if owner(uid) && validEvent(id)
+    && request.resource.data.keys().hasOnly(['eventId','id','area','day','at','outcome','hints','errors','practice','evaluation'])
+    && request.resource.data.outcome in ['independent','assisted','practice','skipped']
+    && request.resource.data.id is string
+    && request.resource.data.hints is int && request.resource.data.errors is int
+    && request.resource.data.practice is bool && request.resource.data.evaluation is bool;
+   allow update: if owner(uid) && request.resource.data == resource.data;
+   allow delete: if owner(uid);
+  }
+  match /users/{uid}/sessions/{id} {
+   allow read: if owner(uid);
+   allow create: if owner(uid) && validEvent(id)
+    && request.resource.data.keys().hasOnly(['eventId','day','at','duration','area','completed','exploration','done','independent','assisted','practice','skipped'])
+    && request.resource.data.duration is int && request.resource.data.completed is bool
+    && request.resource.data.exploration is bool && request.resource.data.done is int
+    && request.resource.data.independent is int && request.resource.data.assisted is int
+    && request.resource.data.practice is int && request.resource.data.skipped is int;
+   allow update: if owner(uid) && request.resource.data == resource.data;
+   allow delete: if owner(uid);
+  }
+  match /users/{uid}/profile/settings {
+   allow read,delete: if owner(uid);
+   allow create,update: if owner(uid)
+    && request.resource.data.keys().hasOnly(['theme','settings','custom','evaluated','updatedAt'])
+    && request.resource.data.theme in ['spider','power']
+    && request.resource.data.settings is map
+    && request.resource.data.settings.keys().hasOnly(['block','rest','rounds','voice'])
+    && request.resource.data.settings.block in [2,3,4,5,6,8,10]
+    && request.resource.data.settings.rest in [1,2,3,4,5]
+    && request.resource.data.settings.rounds in [1,2,3]
+    && request.resource.data.settings.voice is bool
+    && request.resource.data.custom is list && request.resource.data.custom.size() <= 64
+    && request.resource.data.evaluated is bool
+    && request.resource.data.updatedAt == request.time;
+  }
+  match /{document=**} { allow read,write: if false; }
+ }
+}
