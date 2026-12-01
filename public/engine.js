@@ -1,5 +1,5 @@
 export const AREAS={words:'Palabras',letters:'Letras',syllables:'Sílabas',numbers:'Números',trace:'Escritura',meaning:'Comprensión'};
-const WORDS=[['MAMÁ','👩','MA MÁ'],['PAPÁ','👨','PA PÁ'],['SOL','☀️','SOL'],['AGUA','💧','A GUA'],['PELOTA','⚽','PE LO TA'],['CASA','🏠','CA SA'],['GATO','🐱','GA TO'],['PERRO','🐶','PE RRO'],['MESA','🪑','ME SA'],['MANZANA','🍎','MAN ZA NA'],['LUNA','🌙','LU NA'],['AUTO','🚗','AU TO'],['PATO','🦆','PA TO'],['PAN','🍞','PAN']];
+const WORDS=[['MAMÁ','👩','MA MÁ'],['PAPÁ','👨','PA PÁ'],['SOL','☀️','SOL'],['AGUA','💧','A GUA'],['PELOTA','⚽','PE LO TA'],['CASA','🏠','CA SA'],['GATO','🐱','GA TO'],['PERRO','🐶','PE RRO'],['MESA','🍽️','ME SA'],['MANZANA','🍎','MAN ZA NA'],['LUNA','🌙','LU NA'],['AUTO','🚗','AU TO'],['PATO','🦆','PA TO'],['PAN','🍞','PAN']];
 export function shuffle(items,rng=Math.random){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 const item=(id,area,prompt,answer,options,extra={})=>({id,area,prompt,answer,options,...extra});
 const opts=(correct,others,n=3)=>[correct,...shuffle([...new Set(others.filter(x=>x!==correct))]).slice(0,n-1)];

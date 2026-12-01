@@ -21,3 +21,6 @@ Configuración web integrada, acceso con correo y contraseña, modo invitado sep
 
 ## Pruebas manuales
 Probar en Android/iOS: selección de héroe, audio tras tocar, evaluación, misiones con ayuda, pausa y reanudación, trazado con dedo, persistencia tras recargar, exportación, instalación PWA y funcionamiento offline después de una primera visita. Confirmar que no hay errores de consola. Probar la experiencia con un adulto y ajustar duración y dificultad.
+
+## V1.2 — experiencia infantil
+Inicio con Jugar, Elegir juego y Elegir héroe. Misiones iniciales con dos opciones; evaluación con tres; pausas cada tres ejercicios; consignas cortas, controles grandes, apoyo visual ante fallo de audio y trazos conservados al pausar. La voz prioriza es-AR y otras variantes latinoamericanas; selección y velocidad locales por dispositivo, no requieren cambiar reglas de Firestore. Probar la voz del sistema en el dispositivo real, algunas voces no están disponibles offline. El panel adulto conserva la evaluación inicial y la configuración.
