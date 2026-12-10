@@ -39,3 +39,6 @@ Voces argentinas Elena y Tomás, síntesis en build, respaldo del dispositivo y 
 
 ## V2.0.2 — tablet y orientación
 Distribución vertical y horizontal según viewport CSS, sin detección por marca. Inicio en dos columnas y personaje lateral en horizontal; respuestas táctiles, pausa en dos columnas y escritura redimensionada con ResizeObserver, DPR y coordenadas normalizadas. No se bloquea el zoom ni el desplazamiento vertical. Se mantiene historial, reglas y voz. Verificación manual pendiente: 768×1024, 1024×768, 800×1280, 1280×800, 390×844; girar durante trazado y pausa, comprobar botones y audio. No borrar almacenamiento del sitio para actualizar.
+
+## V2.0.3 — panel familiar y continuidad
+Checkpoint local dentro del mismo registro de invitado o UID, guardado junto con intentos y estado exacto de ejercicio (opciones, errores, piezas y trazos). Continuar en inicio; guardar y salir desde pausa. No sincroniza la misión abierta a otro dispositivo, sí el historial existente. Panel con resumen, competencias, historial, entrenamiento, voz y cuenta. Preferencia de área por dispositivo. Sin cambios de Firestore. Pruebas reales de recarga, cierre y reapertura pendientes.

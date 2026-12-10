@@ -1,4 +1,4 @@
-const CACHE='lauti-hero-v2.0.2',AUDIO_CACHE='lauti-hero-azure-audio-v1';const ASSETS=['./','./index.html','./style.css','./print.css','./app.js','./engine.js','./adaptive.js','./store.js','./account-store.js','./experience.js','./hero.js','./voice-pack.js','./azure-prompts.js','./cloud.js','./icon.svg','./maskable.svg','./manifest.webmanifest'];
+const CACHE='lauti-hero-v2.0.3',AUDIO_CACHE='lauti-hero-azure-audio-v1';const ASSETS=['./','./index.html','./style.css','./print.css','./app.js','./engine.js','./adaptive.js','./store.js','./account-store.js','./checkpoint.js','./experience.js','./hero.js','./voice-pack.js','./azure-prompts.js','./cloud.js','./icon.svg','./maskable.svg','./manifest.webmanifest'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('lauti-hero-')&&k!==CACHE&&k!==AUDIO_CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 async function audioResponse(request){
