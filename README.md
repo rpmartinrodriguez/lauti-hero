@@ -36,3 +36,6 @@ El mapa usa los nuevos intentos versionados, conserva los anteriores en el histo
 
 ## V2.0.1 — Azure Speech
 Voces argentinas Elena y Tomás, síntesis en build, respaldo del dispositivo y descarga offline. Configuración en [README-AZURE.md](README-AZURE.md). No se modifica Firebase.
+
+## V2.0.2 — tablet y orientación
+Distribución vertical y horizontal según viewport CSS, sin detección por marca. Inicio en dos columnas y personaje lateral en horizontal; respuestas táctiles, pausa en dos columnas y escritura redimensionada con ResizeObserver, DPR y coordenadas normalizadas. No se bloquea el zoom ni el desplazamiento vertical. Se mantiene historial, reglas y voz. Verificación manual pendiente: 768×1024, 1024×768, 800×1280, 1280×800, 390×844; girar durante trazado y pausa, comprobar botones y audio. No borrar almacenamiento del sitio para actualizar.

@@ -6,3 +6,88 @@
 .hero-vector{display:block;max-width:100%;height:auto;overflow:visible}.hero-body,.hero-chest,.hero-head,.hero-arms{transform-box:fill-box;transform-origin:center}.hero-guide{display:flex;align-items:center;justify-content:center;gap:10px;min-height:74px}.hero-guide-art{width:92px;height:92px;flex:none;display:grid;place-items:center}.hero-guide-art svg{width:92px;height:92px}.hero-bubble{padding:9px 14px;border:1px solid var(--outline);border-radius:18px;background:var(--panel2);font-weight:800;font-size:1.05rem;position:relative}.hero-bubble:before{content:"";position:absolute;left:-8px;top:50%;width:12px;height:12px;background:var(--panel2);border-left:1px solid var(--outline);border-bottom:1px solid var(--outline);transform:translateY(-50%) rotate(45deg)}.hero-win .hero-bubble{background:#285c3d;border-color:#78c98b;color:white}.hero-win .hero-bubble:before{background:#285c3d;border-color:#78c98b}.mood-win .hero-body{animation:hero-celebrate .9s ease-in-out 1}.mood-breathe .hero-chest{animation:hero-breath 8s ease-in-out infinite}.mood-breathe .hero-arms{animation:hero-arms 8s ease-in-out infinite}.breath-stage{position:relative;display:grid;place-items:center;isolation:isolate;width:min(100%,320px);aspect-ratio:1;margin:auto}.breath-ring{position:absolute;inset:12%;border-radius:50%;border:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);animation:breath-ring 8s ease-in-out infinite;z-index:-1}.rest-hero{width:80%;height:80%;display:grid;place-items:center}.rest-hero svg{width:100%;max-height:100%}.breath-phase{font-size:1.3rem;font-weight:800;color:var(--gold)}.rest-clock{font-size:2.3rem;font-weight:800;font-variant-numeric:tabular-nums}.rest-scene{gap:12px}.rest-scene h1{font-size:clamp(1.7rem,5vw,2.5rem)}.rest-scene p{font-size:.95rem}.breath-done *{animation:none!important}.finish-hero{max-width:210px;margin:auto}.child-home .hero svg{max-height:235px;width:100%}.hero-preview svg{height:240px}.mission .hero-guide{margin:-4px 0}.child-tools .tool-btn{flex:none;min-width:115px;background:transparent;border-color:var(--outline);color:var(--muted)}@keyframes hero-breath{0%,100%{transform:scale(1)}50%{transform:scale(1.065,1.055)}}@keyframes hero-arms{0%,100%{transform:scale(1)}50%{transform:scale(1.035,1)}}@keyframes breath-ring{0%,100%{transform:scale(.84);opacity:.55}50%{transform:scale(1.12);opacity:.9}}@keyframes hero-celebrate{0%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}70%{transform:translateY(-2px)}}@media(max-width:420px){.hero-guide-art,.hero-guide-art svg{width:72px;height:72px}.hero-guide{min-height:64px}.breath-stage{width:min(100%,240px)}.hero-bubble{font-size:.95rem}.rest-scene{gap:9px}.rest-scene .primary{min-height:58px}}@media(prefers-reduced-motion:reduce){.hero-vector *,.breath-ring{animation:none!important}}
 
 .variant-font{font-family:Arial,Helvetica,sans-serif;letter-spacing:.025em}.skill-card .progress{height:9px}.skill-card .row{align-items:flex-start}.skill-card p{font-size:.95rem}.mission .pieces{gap:5px}.mission .piece{min-width:37px;min-height:48px;font-size:1.45rem}.mission .options:has(.choice:nth-child(5)){grid-template-columns:repeat(auto-fit,minmax(68px,1fr));}.mission .options:has(.choice:nth-child(5)) .choice{min-height:64px;font-size:1.7rem;padding:8px}.mission .options .choice{overflow-wrap:anywhere}
+
+/* 2.0.2 — tablet and orientation-aware layout */
+html{min-width:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{min-height:100vh;min-height:100dvh;overflow-wrap:break-word}
+.shell{width:100%;max-width:960px;min-width:0}
+#screen,.stack,.grid,.row,.panel,.mission-layout,.mission-work,.mission-answers,.mission-stimulus-content,.mission-companion,.home-actions{min-width:0}
+#screen:focus{outline:none}.home-actions,.mission-work,.mission-answers,.mission-stimulus-content,.rest-controls{display:grid;gap:14px}
+.mission-layout{display:grid;gap:12px}.mission-work{align-content:start}.mission-answers .row>button{min-width:0}
+.mission-stimulus-content .model{max-width:100%;overflow-wrap:anywhere}
+.mission .options{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));align-items:stretch}
+.mission .options .choice{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.mission-build .options{grid-template-columns:repeat(auto-fit,minmax(min(100%,82px),1fr))}
+.mission-build .options .choice{font-size:clamp(1.35rem,4vw,2.25rem);min-height:72px;padding:10px 7px}
+.trace-wrap{width:100%;max-width:100%;height:clamp(210px,38vh,400px);height:clamp(210px,38dvh,400px);container-type:size}
+.trace-wrap span{font-size:clamp(140px,31vh,340px);font-size:85cqh}
+.trace-wrap canvas{display:block;touch-action:none}
+.rest-heading{display:grid;gap:6px}.rest-controls .progress,.rest-controls button{width:100%}
+@media(max-width:480px){
+ .shell{padding-top:max(12px,env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ .mission-work,.mission-layout,.mission-answers,.mission-stimulus-content{gap:10px}
+ .mission .options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mission-build .options{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}
+ .mission-build .options .choice:last-child:nth-child(3){grid-column:auto}
+ .mission .options .choice{font-size:clamp(1.35rem,5.3vw,2rem)}
+}
+@media(min-width:600px){
+ .shell{max-width:1440px;padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+ body[data-screen=adults] .shell{max-width:1100px}
+ .child-home{gap:24px}.home-actions{gap:20px}.child-home .hero{min-height:260px;padding:32px}
+ .child-home .hero svg{max-height:320px}.child-home .hero h1{font-size:clamp(2.5rem,5vw,4rem)}
+ .child-tile{min-height:154px;font-size:1.4rem}.child-tile .action-icon{font-size:3.5rem}
+ .games-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.games-grid .child-tile{min-height:clamp(150px,21vh,230px)}
+ .mission{padding:clamp(18px,3vw,34px);gap:18px}.mission-layout,.mission-work{gap:18px}
+ .mission .hero-guide-art,.mission .hero-guide-art svg{width:130px;height:130px}
+ .mission .model{font-size:clamp(2.5rem,6vw,4.7rem)}
+ .mission .visual{font-size:clamp(5rem,12vw,9rem);min-height:110px}
+ .mission .count{max-width:540px;width:100%;font-size:clamp(2.3rem,6vw,4rem)}
+ .mission .choice{min-height:118px;font-size:clamp(1.8rem,4.2vw,3.2rem)}
+ .mission-build .options .choice{min-height:84px;font-size:clamp(1.6rem,3vw,2.5rem)}
+ .mission .piece{min-width:54px;min-height:62px;font-size:1.8rem}
+ .mission .listen-big{width:72px;height:72px;font-size:2rem}.mission .next-button{min-height:82px!important}
+ .rest-scene{padding:28px}.breath-stage{width:min(100%,370px)}
+ .hero-preview svg{height:clamp(220px,38vh,390px)}
+}
+@media(min-width:760px) and (orientation:landscape){
+ body[data-screen=home] .shell,body[data-screen=games] .shell,body[data-screen=heroes] .shell,body[data-screen=mission] .shell,body[data-screen=rest] .shell{max-width:1600px}
+ .child-home{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:stretch}
+ .child-home .hero{min-height:clamp(250px,55vh,530px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;text-align:center;justify-items:center;padding:22px}
+ .child-home .hero svg{height:clamp(150px,34vh,340px);width:100%;max-height:340px}
+ .home-actions{align-content:center;gap:16px}.home-actions .play-button{min-height:clamp(90px,16vh,156px)!important}
+ .home-actions .child-tile{min-height:clamp(100px,20vh,180px)}
+ .mission{padding:clamp(14px,2vw,30px);gap:12px}
+ .mission-layout{grid-template-columns:minmax(145px,24%) minmax(0,1fr);gap:clamp(14px,3vw,36px);align-items:start}
+ .mission-companion{align-self:stretch;display:flex;align-items:center;justify-content:center;border-radius:20px;background:var(--panel2);padding:14px 8px}
+ .mission .hero-guide{flex-direction:column;gap:16px;margin:0}
+ .mission .hero-guide-art,.mission .hero-guide-art svg{width:clamp(120px,17vw,250px);height:clamp(120px,17vw,250px);max-width:100%}
+ .hero-bubble:before{left:calc(50% - 6px);top:-7px;transform:rotate(135deg)}
+ .mission-work{gap:12px}
+ .mission-stimulus .mission-work{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center}
+ .mission-work .question-head,.mission-work .feedback,.mission-work .child-tools,.mission-work .next-button{grid-column:1/-1}
+ .mission-stimulus .options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mission-stimulus .options .choice:last-child:nth-child(3){grid-column:1/-1}
+ .mission .visual{min-height:0;font-size:clamp(3rem,9vw,7rem)}
+ .mission .model{font-size:clamp(1.65rem,4.3vw,3.8rem)}
+ .mission .count{font-size:clamp(1.6rem,3.4vw,3rem);gap:5px}
+ .mission .choice{min-height:clamp(76px,15vh,120px);font-size:clamp(1.4rem,3vw,2.8rem);padding:12px 9px}
+ .mission-build .options{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
+ .mission-build .options .choice{min-height:70px;font-size:clamp(1.4rem,2.5vw,2rem)}
+ .mission .listen-big{width:60px;height:60px}.mission .question-head h1{font-size:clamp(1.4rem,2.6vw,2.2rem)}
+ .trace-wrap{height:clamp(180px,43vh,390px);height:clamp(180px,43dvh,390px)}
+ .rest-scene{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:12px 30px}
+ .rest-heading{grid-column:1/-1}.breath-stage{width:min(100%,390px,52vh);width:min(100%,390px,52dvh)}
+ .rest-controls{gap:12px}.rest-clock{font-size:clamp(2rem,4vw,3rem)}
+}
+@media(min-width:760px) and (orientation:landscape) and (max-height:620px){
+ .shell{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ header{margin-bottom:8px}.brand .logo{width:40px;height:40px}.brand{font-size:1.1rem;min-height:44px}
+ .mission{gap:8px;padding:12px}.mission-work{gap:8px}.mission-layout{gap:12px}
+ .mission .question-head h1{font-size:1.35rem}.mission .listen-big{width:52px;height:52px}
+ .mission .choice{min-height:72px}.mission .next-button{min-height:64px!important}
+ .mission .visual{font-size:clamp(3rem,10vh,5rem)}.mission .model{font-size:clamp(1.7rem,5vh,2.7rem)}
+ .mission .hero-guide-art,.mission .hero-guide-art svg{width:clamp(100px,25vh,150px);height:clamp(100px,25vh,150px)}
+ .rest-scene{padding:12px}.rest-controls{gap:8px}.rest-heading h1{font-size:1.6rem}
+}
+@media print{.shell{max-width:none;padding:0}.mission-layout,.mission-work,.rest-scene,.child-home{display:block}}
