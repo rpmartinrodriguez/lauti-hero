@@ -28,7 +28,7 @@ export function adaptiveCatalog(custom=[]){
    const noModel={...q,id:'v2-picture-'+q.answer,model:undefined,hideModel:true,short:'Elegí la palabra.',spoken:'Mirá el dibujo y elegí la palabra.',options:distract(q.answer,wordTexts)};
    addPair(noModel,'match',2,q.answer,{options:noModel.options.map(lower),answer:lower(q.answer)});
   }else if(q.id.startsWith('word-')&&q.read){
-   addPair(q,'read',1,q.model,{model:lower(q.model),fontVariant:true}); // format transfer, not proof of decoding
+   addPair(q,'read',1,q.model,{fontVariant:true}); // format transfer, not proof of decoding
    const low={...q,id:'v2-read-lower-'+q.model,model:lower(q.model)};
    addPair(low,'read',2,q.model,{model:lower(q.model),fontVariant:true});
   }else if(q.id.startsWith('letter-')){
