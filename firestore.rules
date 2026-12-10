@@ -14,7 +14,8 @@ service cloud.firestore {
   match /users/{uid}/attempts/{id} {
    allow read: if owner(uid);
    allow create: if owner(uid) && validEvent(id)
-    && request.resource.data.keys().hasOnly(['eventId','id','area','day','at','outcome','hints','errors','practice','evaluation'])
+    && request.resource.data.keys().hasOnly(['eventId','id','area','day','at','outcome','hints','errors','practice','evaluation','adaptiveVersion','mode','wrongChoices'])
+    && (!('adaptiveVersion' in request.resource.data) || (request.resource.data.adaptiveVersion == 2 && request.resource.data.mode in ['guided','review','learn','probe','assessment','practice'] && request.resource.data.wrongChoices is list && request.resource.data.wrongChoices.size() <= 12))
     && request.resource.data.outcome in ['independent','assisted','practice','skipped']
     && request.resource.data.id is string
     && request.resource.data.hints is int && request.resource.data.errors is int
