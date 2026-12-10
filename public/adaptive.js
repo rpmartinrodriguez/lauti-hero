@@ -108,7 +108,7 @@ export function confusions(pool,attempts){
  }
  return [...counts.values()].filter(x=>x.count>=2).map(x=>({...x,days:x.days.size})).sort((a,b)=>b.count-a.count).slice(0,8);
 }
-const pattern=['review','learn','review','probe','review','learn','review','review','learn','probe'];
+const pattern=['review','learn','review','probe','review','review','learn','review','review','learn','review','probe','review','learn','review','review','probe','review','learn','review'];
 export function selectActivity(pool,attempts,{area='mixed',used=[],step=0,now=Date.now(),rng=Math.random}={}){
  const map=skillMap(pool,attempts),levels=new Map(map.map(s=>[s.skill,s])),byId=new Map(),byTarget=new Map();
  for(const a of attempts){if(!byId.has(a.id))byId.set(a.id,[]);byId.get(a.id).push(a);}
@@ -116,12 +116,13 @@ export function selectActivity(pool,attempts,{area='mixed',used=[],step=0,now=Da
  const unused=eligible.filter(q=>!used.includes(q.id));const list=unused.length?unused:eligible;if(!list.length)return null;
  for(const q of eligible){const k=q.skill+'|'+q.stage+'|'+q.target;const rows=byTarget.get(k)||[];rows.push(...(byId.get(q.id)||[]));byTarget.set(k,rows);}
  const mode=pattern[step%pattern.length],usedTargets=new Set(eligible.filter(q=>used.includes(q.id)).map(q=>q.skill+'|'+q.target));
+ const usedSkills=new Map();for(const q of eligible.filter(x=>used.includes(x.id)))usedSkills.set(q.skill,(usedSkills.get(q.skill)||0)+1);const issues=confusions(pool,attempts);
  const ranked=list.map(q=>{
   const level=levels.get(q.skill),rows=byId.get(q.id)||[],allTarget=byTarget.get(q.skill+'|'+q.stage+'|'+q.target)||[],review=reviewInfo(rows,now),last=chronological(rows.filter(a=>a.adaptiveVersion===2)).at(-1);
   const prior=allTarget.some(a=>assessed(a)&&passed(a)&&now-a.at>=DAY&&a.day!==new Date(now).toLocaleDateString('sv-SE'));
   const transferReady=q.transfer&&prior;
   const guided=!q.trace&&last&&last.mode!=='guided'&&((last.outcome==='assisted'&&last.errors>=2)||last.outcome==='skipped');
-  let score=rng()*2;
+  let score=rng()*2+(area==='mixed'?(usedSkills.get(q.skill)||0)*9:0);
   if(usedTargets.has(q.skill+'|'+q.target))score+=15;
   if(q.stage<level.stage)score+=review.due?-2:10;
   if(q.transfer&&!transferReady)score+=18;
@@ -130,10 +131,11 @@ export function selectActivity(pool,attempts,{area='mixed',used=[],step=0,now=Da
   if(mode==='learn'){score+=!review.seen?-10:review.due?-7:4;if(guided)score-=10;}
   if(mode==='probe'){score+=transferReady?-23:!review.seen?-5:review.due?-7:5;}
   if(level.attempts===0&&!q.trace)score-=5;
+  const repeated=issues.filter(i=>i.skill===q.skill&&i.expected===q.answer);if(repeated.length&&mode!=='probe')score-=Math.min(6,repeated[0].count*2);
   if(level.accuracy!==null&&level.accuracy<60)score-=3;
   if(review.streak>=3&&!review.due)score+=10;
   const actual=q.trace?'practice':guided?'guided':transferReady?'probe':review.seen?'review':'learn';
-  return {q,mode:actual,score,optionCount:q.transfer||q.stage>1||actual==='probe'||level.accuracy>=80&&level.attempts>=6?3:2};
+  return {q,mode:actual,score,distractors:repeated.map(i=>i.wrong).filter(x=>q.options.includes(x)&&x!==q.answer),optionCount:q.transfer||q.stage>1||actual==='probe'||level.accuracy>=80&&level.attempts>=6?3:2};
  });
  ranked.sort((a,b)=>a.score-b.score);return ranked[0];
 }
@@ -141,5 +143,5 @@ export function guidedOptions(q,plan){
  if(q.trace)return [];
  if(q.build)return shuffle(q.options.map((s,i)=>({s,i})));
  const n=plan?.optionCount||2;
- return shuffle([q.answer,...shuffle(unique(q.options.filter(x=>x!==q.answer))).slice(0,n-1)]);
+ const wrong=unique([...(plan?.distractors||[]).filter(x=>q.options.includes(x)&&x!==q.answer),...shuffle(q.options.filter(x=>x!==q.answer))]);return shuffle([q.answer,...wrong.slice(0,n-1)]);
 }

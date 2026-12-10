@@ -8,3 +8,5 @@ test('guided, legacy and assisted do not unlock',()=>{const q=pool.find(x=>x.ski
 test('review intervals increase on distinct days',()=>{const q=pool[0];const a=[row(q,0),row(q,1)];assert.equal(reviewInfo(a,t+3*day).due,false);assert.equal(reviewInfo(a,t+4*day).due,true);a.push(row(q,4,{outcome:'assisted'}));assert.equal(reviewInfo(a,t+5*day).due,true);});
 test('planner gates later stages and avoids repeats',()=>{const x=selectActivity(pool,[],{area:'numbers',rng:()=>0});assert.equal(x.q.stage,1);const y=selectActivity(pool,[],{area:'numbers',used:[x.q.id],rng:()=>0});assert.notEqual(x.q.id,y.q.id);assert.ok(guidedOptions(x.q,x).includes(x.q.answer));});
 test('confusions require repeated distinct attempts',()=>{const q=pool.find(x=>x.id==='letter-M');const a=[row(q,0,{wrongChoices:['N','N']}),row(q,1,{wrongChoices:['N']})];assert.equal(confusions(pool,a)[0].count,2);assert.equal(confusions(pool,a)[0].days,2);});
+
+test('mixed mission covers several skills with equal scores',()=>{const used=[],skills=new Set();for(let i=0;i<6;i++){const p=selectActivity(pool,[],{used,step:i,rng:()=>.5});used.push(p.q.id);skills.add(p.q.skill);}assert.ok(skills.size>=4);});
