@@ -16,5 +16,5 @@ for(const text of texts){
  if(!exists){const response=await fetch('https://api.openai.com/v1/audio/speech',{method:'POST',headers:{Authorization:'Bearer '+process.env.OPENAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model,voice,input:text,instructions:'Speak in native Latin American Spanish with a gentle Argentine Rioplatense accent. Clear, warm, patient, natural voice for a ten-year-old. Slow but not exaggerated, no background sounds, say exactly the input. Do not add words.',response_format:'mp3'})});if(!response.ok)throw Error('Speech API HTTP '+response.status+'; revisá modelo, saldo y acceso. No se mostrará la clave.');await writeFile(file,Buffer.from(await response.arrayBuffer()));}
  manifest[text]='./audio/'+id+'.mp3';console.log('Audio',Object.keys(manifest).length,'/',texts.length);
 }
-await writeFile('public/voice-pack.js','// Generated AI voice; generic prompts only.\nexport const voicePack=Object.freeze('+JSON.stringify(manifest,null,2)+');\n');
+await writeFile('public/voice-pack.js','// Generated AI voice; generic prompts only.\nexport const voicePack=Object.freeze('+JSON.stringify(manifest,null,2)+');\nexport const voicePackInfo=Object.freeze({provider:"openai"});\n');
 console.log('Listo. Revisar pronunciación y subir public/audio y public/voice-pack.js. No subir claves.');
